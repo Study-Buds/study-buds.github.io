@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buds - Play</title>
+    <link rel="icon" href="../../../assets/images/logo-5a32f387.png" type="image/png">
+    <script>
+        if (sessionStorage.getItem('study-buds:session') !== 'active') {
+            window.location.replace('../');
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+        :root {
+            --blue: #3986ed;
+            --navy: #192f50;
+            --muted: #8290a5;
+            --border: #e8edf5;
+            --bg: #f6f9fe;
+            --green: #2eaa72;
+            --red: #df6565;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Nunito, sans-serif;
+            background: var(--bg);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        nav {
+            height: 68px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 max(22px, calc((100% - 1000px) / 2));
+        }
+
+        .brand {
+            font-weight: 900;
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-icon {
+            background: var(--blue);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+        }
+
+        .back {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .game-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .game-icon {
+            width: 58px;
+            height: 58px;
+            background: #e6f1ff;
+            border-radius: 17px;
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            font-size: 26px;
+            font-weight: 900;
+            margin: auto auto 12px;
+        }
+
+        .game-heading h1 {
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        .game-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* GAME */
+
+        .game-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 27px;
+        }
+
+        .start-screen {
+            padding: 42px 12px;
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .start-screen p {
+            color: var(--muted);
+            margin: 9px 0 20px;
+        }
+
+        .start-screen .audio-status {
+            min-height: 1.5em;
+            margin: 14px 0 0;
+            color: var(--red);
+            font-size: 13px;
+        }
+
+        .start-btn {
+            border: 0;
+            border-radius: 11px;
+            padding: 13px 22px;
+            background: var(--blue);
+            color: white;
+            font-weight: 900;
+        }
+
+        .start-btn:hover {
+            background: #246bc9;
+        }
+
+        .start-btn:disabled {
+            cursor: wait;
+            opacity: .7;
+        }
+
+        .start-screen.hidden,
+        .game-content.hidden {
+            display: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .stat {
+            background: #f7f9fc;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 20px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+
+        .stat strong.blue {
+            color: var(--blue);
+        }
+
+        .stat strong.green {
+            color: var(--green);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+            margin: 24px 0 8px;
+        }
+
+        .progress {
+            height: 7px;
+            background: #edf1f7;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--blue);
+            transition: width .25s;
+        }
+
+        /* TIMER */
+
+        .timer-section {
+            margin-top: 22px;
+        }
+
+        .timer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 900;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .timer-value {
+            color: var(--blue);
+            font-size: 17px;
+        }
+
+        .timer-track {
+            height: 10px;
+            border-radius: 20px;
+            background: #edf1f7;
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            height: 100%;
+            width: 100%;
+            background: var(--blue);
+            border-radius: 20px;
+            transition: width .1s linear, background .2s;
+        }
+
+        .timer-fill.warning {
+            background: #edaa45;
+        }
+
+        .timer-fill.danger {
+            background: var(--red);
+        }
+
+        /* QUESTIONS */
+
+        .question-area {
+            padding-top: 30px;
+        }
+
+        .question-label {
+            font-size: 11px;
+            color: var(--blue);
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .answer {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 16px;
+            text-align: left;
+            background: white;
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+            transition: .15s;
+            min-height: 57px;
+        }
+
+        .answer:hover:not(:disabled) {
+            border-color: var(--blue);
+            background: #f3f8ff;
+        }
+
+        .answer:disabled {
+            cursor: default;
+        }
+
+        .answer.correct {
+            background: #eaf8f0;
+            border-color: var(--green);
+            color: #238552;
+        }
+
+        .answer.wrong {
+            background: #fff0f0;
+            border-color: var(--red);
+            color: #c24e4e;
+        }
+
+        .feedback {
+            display: none;
+            padding: 13px 15px;
+            margin-top: 17px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.good {
+            background: #eaf8f0;
+            color: #238552;
+        }
+
+        .feedback.bad {
+            background: #fff0f0;
+            color: #c24e4e;
+        }
+
+        .game-footer {
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .streak-label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 900;
+        }
+
+        .next-btn {
+            display: none;
+            border: 0;
+            border-radius: 11px;
+            background: var(--blue);
+            color: white;
+            font-weight: 900;
+            padding: 12px 20px;
+        }
+
+        .next-btn:hover {
+            background: #246bc9;
+        }
+
+        /* RESULT */
+
+        .result {
+            display: none;
+            text-align: center;
+            padding: 20px 5px;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result-icon {
+            height: 78px;
+            width: 78px;
+            background: #e9f3ff;
+            border-radius: 23px;
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            font-size: 35px;
+            margin: 0 auto 18px;
+        }
+
+        .result h2 {
+            font-size: 30px;
+            font-weight: 900;
+        }
+
+        .result>p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .final-score {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--blue);
+            margin: 18px 0 0;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .result-stat {
+            background: #f5f8fc;
+            border-radius: 12px;
+            padding: 15px 8px;
+        }
+
+        .result-stat strong {
+            display: block;
+            font-size: 21px;
+        }
+
+        .result-stat span {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 900;
+        }
+
+        .result-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .result-buttons button {
+            border: 0;
+            padding: 13px 22px;
+            border-radius: 11px;
+            font-weight: 900;
+        }
+
+        .replay {
+            background: var(--blue);
+            color: white;
+        }
+
+        .home {
+            background: #edf1f7;
+            color: var(--navy);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px;
+        }
+
+        @media(max-width: 520px) {
+            .game-card {
+                padding: 18px;
+            }
+
+            .answers {
+                grid-template-columns: 1fr;
+            }
+
+            .question {
+                font-size: 21px;
+            }
+
+            .game-heading h1 {
+                font-size: 26px;
+            }
+
+            .stat {
+                padding: 10px 5px;
+            }
+
+            .stat strong {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="brand">
+            <div class="brand-icon">
+                <img src="buddies-07a64b19.png" width="24" height="24" alt="Study Buds logo">
+            </div>
+            Study Buds
+        </div>
+        <a href="index.html" class="back">← Exit activity</a>
+    </nav>
+
+    <main>
+
+        <header class="game-heading">
+            <div class="game-icon" id="gameIcon">+</div>
+            <h1 id="gameTitle">Loading...</h1>
+            <p id="gameDescription"></p>
+        </header>
+
+        <section class="game-card">
+
+            <div class="start-screen" id="startScreen">
+                <h2>Ready to play?</h2>
+                <p>Start the activity to enable sound and begin the timer.</p>
+                <button class="start-btn" id="startGame" type="button">Start activity →</button>
+                <p class="audio-status" id="audioStatus" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="game-content hidden" id="gameContent">
+
+                <div class="stats">
+                    <div class="stat">
+                        <small>Score</small>
+                        <strong class="blue" id="score">0</strong>
+                    </div>
+                    <div class="stat">
+                        <small>Streak</small>
+                        <strong class="green" id="streak">0</strong>
+                    </div>
+                    <div class="stat">
+                        <small>Question</small>
+                        <strong id="questionNumber">1/5</strong>
+                    </div>
+                </div>
+
+                <div class="progress-info">
+                    <span>YOUR PROGRESS</span>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+
+                <div class="timer-section">
+                    <div class="timer-info">
+                        <span>TIME LEFT</span>
+                        <span class="timer-value" id="timerValue">10.0s</span>
+                    </div>
+
+                    <div class="timer-track">
+                        <div class="timer-fill" id="timerBar"></div>
+                    </div>
+                </div>
+
+                <div class="question-area">
+                    <div class="question-label" id="questionType">CHALLENGE</div>
+                    <h2 class="question" id="question">Loading question...</h2>
+                    <div class="answers" id="answers"></div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+
+                <div class="game-footer">
+                    <span class="streak-label" id="streakMessage">Let's get started!</span>
+                    <button class="next-btn" id="next">Next →</button>
+                </div>
+
+            </div>
+
+            <div class="result" id="result">
+                <div class="result-icon" id="resultIcon">★</div>
+                <h2 id="resultTitle">Great job!</h2>
+                <p id="resultDescription">You completed your activity.</p>
+
+                <div class="final-score" id="finalScore">0</div>
+                <p>total points</p>
+
+                <div class="result-grid">
+                    <div class="result-stat">
+                        <strong id="correctCount">0</strong>
+                        <span>CORRECT</span>
+                    </div>
+                    <div class="result-stat">
+                        <strong id="accuracy">0%</strong>
+                        <span>ACCURACY</span>
+                    </div>
+                    <div class="result-stat">
+                        <strong id="bestStreak">0</strong>
+                        <span>BEST STREAK</span>
+                    </div>
+                </div>
+
+                <div class="result-buttons">
+                    <button class="replay" id="replay">Play again</button>
+                    <button class="home" onclick="location.href='index.html'">Home</button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>Study Buds · Every question is a new adventure.</footer>
+
+    <script>
+        const QUESTION_TIME = 10;
+
+        // AUDIO FILES
+        const AUDIO_FILE_CORRECT = "audio/correct.mp3";
+        const AUDIO_FILE_WRONG = "audio/wrong.mp3";
+        const AUDIO_FILE_TIMEOUT = "audio/times-up.mp3";
+        const AUDIO_FILES = [AUDIO_FILE_CORRECT, AUDIO_FILE_WRONG, AUDIO_FILE_TIMEOUT];
+        const audioBuffers = new Map();
+        let audioContext = null;
+
+        function playAudio(file) {
+            const buffer = audioBuffers.get(file);
+            if (!audioContext || !buffer) {
+                console.error("[error] Audio is not ready:", file);
+                return;
+            }
+
+            const source = audioContext.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioContext.destination);
+            source.start();
+        }
+
+        const games = {
+            "math-quest": {
+                title: "Math Quest",
+                icon: "+",
+                description: "Solve problems and earn points!",
+                type: "MATH CHALLENGE",
+                questions: [
+                    { q: "What is 8 + 7?", a: ["13", "15", "16", "14"], c: 1, e: "8 + 7 = 15." },
+                    { q: "What is 12 × 3?", a: ["36", "32", "30", "42"], c: 0, e: "12 multiplied by 3 is 36." },
+                    { q: "What is 50 - 18?", a: ["38", "28", "32", "42"], c: 2, e: "50 - 18 = 32." },
+                    { q: "What is 81 ÷ 9?", a: ["8", "7", "6", "9"], c: 3, e: "81 divided by 9 is 9." },
+                    { q: "What is 25 + 36?", a: ["61", "51", "71", "60"], c: 0, e: "25 + 36 = 61." },
+                    { q: "What is 9 × 9?", a: ["72", "81", "99", "89"], c: 1, e: "9 × 9 = 81." },
+                    { q: "What is 120 ÷ 12?", a: ["12", "11", "10", "9"], c: 2, e: "120 divided by 12 is 10." }
+                ]
+            },
+
+            "word-explorer": {
+                title: "Word Explorer",
+                icon: "A",
+                description: "Discover words and unlock vocabulary skills!",
+                type: "VOCABULARY",
+                questions: [
+                    { q: "What does 'enormous' mean?", a: ["Very small", "Very large", "Very fast", "Very quiet"], c: 1, e: "Enormous means extremely large." },
+                    { q: "What is the opposite of 'ancient'?", a: ["Old", "Historic", "Modern", "Past"], c: 2, e: "Modern is the opposite of ancient." },
+                    { q: "What does 'curious' mean?", a: ["Wanting to learn", "Feeling sleepy", "Being angry", "Feeling hungry"], c: 0, e: "Curious means eager to discover something." },
+                    { q: "Which word means happy?", a: ["Sad", "Angry", "Joyful", "Tired"], c: 2, e: "Joyful means feeling great happiness." },
+                    { q: "What does 'fragile' mean?", a: ["Very strong", "Easily broken", "Very heavy", "Very colorful"], c: 1, e: "Fragile things can break easily." },
+                    { q: "Which word is spelled correctly?", a: ["Recieve", "Receive", "Receeve", "Receve"], c: 1, e: "Receive follows the i-before-e exception." },
+                    { q: "What is the opposite of 'generous'?", a: ["Kind", "Giving", "Selfish", "Friendly"], c: 2, e: "Selfish is the opposite of generous." }
+                ]
+            },
+
+            "science-lab": {
+                title: "Science Lab",
+                icon: "S",
+                description: "Discover the world, one question at a time!",
+                type: "SCIENCE DISCOVERY",
+                questions: [
+                    { q: "Which planet is called the Red Planet?", a: ["Venus", "Mars", "Jupiter", "Saturn"], c: 1, e: "Mars looks red because of iron oxide." },
+                    { q: "What do plants absorb during photosynthesis?", a: ["Oxygen", "Helium", "Carbon dioxide", "Neon"], c: 2, e: "Plants use carbon dioxide to make food." },
+                    { q: "What is H₂O?", a: ["Salt", "Water", "Oxygen", "Hydrogen"], c: 1, e: "H₂O is the formula for water." },
+                    { q: "Which organ pumps blood?", a: ["Brain", "Lungs", "Stomach", "Heart"], c: 3, e: "Your heart pumps blood around your body." },
+                    { q: "What pulls objects toward Earth?", a: ["Gravity", "Friction", "Magnetism", "Electricity"], c: 0, e: "Gravity attracts objects toward each other." },
+                    { q: "What is the closest star to Earth?", a: ["Sirius", "The Sun", "Polaris", "Vega"], c: 1, e: "Our Sun is the closest star to Earth." },
+                    { q: "What gas do humans need to breathe?", a: ["Carbon dioxide", "Helium", "Oxygen", "Methane"], c: 2, e: "Humans need oxygen for cellular respiration." }
+                ]
+            },
+
+            "number-rush": {
+                title: "Number Rush",
+                icon: "123",
+                description: "Answer quickly! The clock is ticking!",
+                type: "SPEED CHALLENGE",
+                questions: [
+                    { q: "9 + 8 = ?", a: ["16", "17", "18", "19"], c: 1 },
+                    { q: "7 × 6 = ?", a: ["42", "48", "36", "49"], c: 0 },
+                    { q: "100 - 45 = ?", a: ["45", "65", "55", "50"], c: 2 },
+                    { q: "12 ÷ 3 = ?", a: ["3", "6", "5", "4"], c: 3 },
+                    { q: "15 + 27 = ?", a: ["41", "42", "43", "44"], c: 1 },
+                    { q: "8 × 8 = ?", a: ["56", "64", "72", "48"], c: 1 },
+                    { q: "90 ÷ 10 = ?", a: ["9", "8", "10", "7"], c: 0 },
+                    { q: "14 × 2 = ?", a: ["24", "26", "28", "30"], c: 2 },
+                    { q: "75 - 29 = ?", a: ["46", "44", "45", "56"], c: 0 },
+                    { q: "11 × 11 = ?", a: ["111", "121", "131", "101"], c: 1 }
+                ]
+            },
+
+            "spelling-sprint": {
+                title: "Spelling Sprint",
+                icon: "Aa",
+                description: "Beat the clock and spell every word correctly!",
+                type: "SPELLING CHALLENGE",
+                questions: [
+                    { q: "Choose the correct spelling.", a: ["Becaus", "Because", "Becouse", "Beacause"], c: 1 },
+                    { q: "Choose the correct spelling.", a: ["Beautiful", "Beautifull", "Beutiful", "Beauteful"], c: 0 },
+                    { q: "Choose the correct spelling.", a: ["Definately", "Definitly", "Definitely", "Definatly"], c: 2 },
+                    { q: "Choose the correct spelling.", a: ["Friend", "Freind", "Frend", "Friand"], c: 0 },
+                    { q: "Choose the correct spelling.", a: ["Knowlege", "Knowledge", "Knowladge", "Knowledg"], c: 1 },
+                    { q: "Choose the correct spelling.", a: ["Seperate", "Separate", "Seperete", "Separete"], c: 1 },
+                    { q: "Choose the correct spelling.", a: ["Necessary", "Neccessary", "Necesary", "Necassary"], c: 0 }
+                ]
+            },
+
+            "brain-break": {
+                title: "Brain Break",
+                icon: "B",
+                description: "Challenge your brain with tricky puzzles!",
+                type: "BRAIN TEASER",
+                questions: [
+                    { q: "What comes next? 2, 4, 6, 8, ...", a: ["9", "10", "12", "11"], c: 1 },
+                    { q: "I have hands but cannot clap. What am I?", a: ["Robot", "Clock", "Statue", "Tree"], c: 1 },
+                    { q: "Which doesn't belong?", a: ["Apple", "Banana", "Carrot", "Orange"], c: 2 },
+                    { q: "What comes next? 1, 3, 6, 10, ...", a: ["12", "14", "15", "16"], c: 2 },
+                    { q: "How many months have at least 28 days?", a: ["1", "2", "6", "12"], c: 3 },
+                    { q: "What has a neck but no head?", a: ["Bottle", "Shirt", "Snake", "Guitar"], c: 0 },
+                    { q: "Which number is missing? 5, 10, 15, __, 25", a: ["18", "20", "22", "30"], c: 1 }
+                ]
+            }
+        };
+
+        const $ = id => document.getElementById(id);
+        const gameId = new URLSearchParams(location.search).get("game");
+        const game = games[gameId];
+
+        if (!game) {
+            document.querySelector("main").innerHTML = `
+                <div style="text-align:center;padding:70px 10px">
+                    <h1>Activity not found</h1>
+                    <a href="index.html" style="color:#3986ed">Go home</a>
+                </div>`;
+        } else {
+            $("gameIcon").textContent = game.icon;
+            $("gameTitle").textContent = game.title;
+            $("gameDescription").textContent = game.description;
+            document.title = "Study Buds - " + game.title;
+
+            let questions = [];
+            let current = 0;
+            let score = 0;
+            let streak = 0;
+            let bestStreak = 0;
+            let correctCount = 0;
+            let timeLeft = QUESTION_TIME;
+            let timer = null;
+            let answered = false;
+            let finished = false;
+
+            function updateStats() {
+                $("score").textContent = score;
+                $("streak").textContent = streak;
+                $("questionNumber").textContent = `${current + 1}/${questions.length}`;
+
+                const percentage = current / questions.length * 100;
+                $("progress").style.width = percentage + "%";
+                $("progressText").textContent = Math.round(percentage) + "%";
+            }
+
+            function startTimer() {
+                clearInterval(timer);
+                timeLeft = QUESTION_TIME;
+                updateTimer();
+
+                timer = setInterval(() => {
+                    if (finished || answered) return;
+
+                    timeLeft = Math.max(0, timeLeft - 0.1);
+                    updateTimer();
+
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        selectAnswer(-1, true);
+                    }
+                }, 100);
+            }
+
+            function updateTimer() {
+                const percent = timeLeft / QUESTION_TIME * 100;
+
+                $("timerValue").textContent = timeLeft.toFixed(1) + "s";
+                $("timerBar").style.width = percent + "%";
+
+                $("timerBar").classList.toggle("warning", timeLeft <= 5 && timeLeft > 3);
+                $("timerBar").classList.toggle("danger", timeLeft <= 3);
+
+                $("timerValue").style.color =
+                    timeLeft <= 3 ? "var(--red)" :
+                        timeLeft <= 5 ? "#d28c2d" : "var(--blue)";
+            }
+
+            function renderQuestion() {
+                if (finished) return;
+
+                answered = false;
+                const q = questions[current];
+
+                updateStats();
+
+                $("questionType").textContent = game.type;
+                $("question").textContent = q.q;
+                $("answers").innerHTML = "";
+                $("feedback").className = "feedback";
+                $("next").style.display = "none";
+
+                q.a.forEach((answer, index) => {
+                    const btn = document.createElement("button");
+                    btn.className = "answer";
+                    btn.textContent = String.fromCharCode(65 + index) + ". " + answer;
+                    btn.addEventListener("click", () => selectAnswer(index));
+                    $("answers").appendChild(btn);
+                });
+
+                startTimer();
+            }
+
+            function selectAnswer(index, timeout = false) {
+                if (answered || finished) return;
+
+                answered = true;
+                clearInterval(timer);
+
+                const q = questions[current];
+                const isCorrect = index === q.c;
+
+                const buttons = $("answers").querySelectorAll(".answer");
+
+                buttons.forEach((btn, i) => {
+                    btn.disabled = true;
+
+                    if (i === q.c) btn.classList.add("correct");
+                    else if (i === index) btn.classList.add("wrong");
+                });
+
+                const feedback = $("feedback");
+
+                if (isCorrect) {
+                    playAudio(AUDIO_FILE_CORRECT);
+
+                    correctCount++;
+                    streak++;
+                    bestStreak = Math.max(bestStreak, streak);
+
+                    const speedBonus = Math.round(timeLeft * 5);
+                    const streakBonus = Math.min(streak - 1, 5) * 20;
+                    const points = 100 + speedBonus + streakBonus;
+
+                    score += points;
+
+                    feedback.textContent =
+                        `Correct! +${points} points (${speedBonus} speed bonus${streakBonus ? `, ${streakBonus} combo bonus` : ""}). ${q.e || "Keep going!"}`;
+
+                    feedback.className = "feedback show good";
+
+                    $("streakMessage").textContent =
+                        streak >= 3 ? `${streak}x streak! Amazing!` : "Nice answer!";
+
+                } else {
+                    streak = 0;
+
+                    if (timeout) {
+                        playAudio(AUDIO_FILE_TIMEOUT);
+                    } else {
+                        playAudio(AUDIO_FILE_WRONG);
+                    }
+
+                    feedback.textContent = timeout
+                        ? `Time's up! The correct answer was ${q.a[q.c]}. ${q.e || "Keep practicing!"}`
+                        : `Not quite! The correct answer was ${q.a[q.c]}. ${q.e || "Try again next time!"}`;
+
+                    feedback.className = "feedback show bad";
+                    $("streakMessage").textContent = timeout ? "Time ran out!" : "Streak lost. Try again!";
+                }
+
+                updateStats();
+
+                $("next").style.display = "block";
+                $("next").textContent =
+                    current === questions.length - 1 ? "Finish game →" : "Next question →";
+            }
+
+            function nextQuestion() {
+                if (!answered || finished) return;
+
+                current++;
+
+                if (current >= questions.length) {
+                    finishGame();
+                } else {
+                    renderQuestion();
+                }
+            }
+
+            function finishGame() {
+                finished = true;
+                clearInterval(timer);
+
+                $("gameContent").classList.add("hidden");
+                $("result").classList.add("show");
+
+                const accuracy = Math.round(correctCount / questions.length * 100);
+
+                $("finalScore").textContent = score.toLocaleString();
+                $("correctCount").textContent = `${correctCount}/${questions.length}`;
+                $("accuracy").textContent = accuracy + "%";
+                $("bestStreak").textContent = bestStreak;
+
+                if (accuracy >= 90) {
+                    $("resultIcon").textContent = "★";
+                    $("resultTitle").textContent = "Outstanding!";
+                    $("resultDescription").textContent = "You're a Study Buds superstar!";
+                } else if (accuracy >= 60) {
+                    $("resultIcon").textContent = "✓";
+                    $("resultTitle").textContent = "Great work!";
+                    $("resultDescription").textContent = "You're getting better every time!";
+                } else {
+                    $("resultIcon").textContent = "↗";
+                    $("resultTitle").textContent = "Keep practicing!";
+                    $("resultDescription").textContent = "Every challenge makes you stronger!";
+                }
+            }
+
+            function startGame() {
+                clearInterval(timer);
+
+                questions = [...game.questions]
+                    .sort(() => Math.random() - 0.5);
+
+                current = 0;
+                score = 0;
+                streak = 0;
+                bestStreak = 0;
+                correctCount = 0;
+                answered = false;
+                finished = false;
+
+                $("gameContent").classList.remove("hidden");
+                $("result").classList.remove("show");
+                $("streakMessage").textContent = "Let's get started!";
+
+                renderQuestion();
+            }
+
+            async function startActivity() {
+                const button = $("startGame");
+                const status = $("audioStatus");
+                button.disabled = true;
+                status.textContent = "Preparing sound...";
+
+                let context;
+                try {
+                    context = new AudioContext();
+                    await context.resume();
+
+                    const buffers = await Promise.all(AUDIO_FILES.map(async file => {
+                        const response = await fetch(file);
+                        if (!response.ok) {
+                            throw new Error(`Could not load ${file} (${response.status}).`);
+                        }
+                        return [file, await context.decodeAudioData(await response.arrayBuffer())];
+                    }));
+
+                    if (context.state !== "running") {
+                        throw new Error("The browser did not enable audio playback.");
+                    }
+
+                    audioContext = context;
+                    buffers.forEach(([file, buffer]) => audioBuffers.set(file, buffer));
+                    $("startScreen").classList.add("hidden");
+                    startGame();
+                } catch (error) {
+                    console.error("[error] Could not initialize activity audio:", error);
+                    status.textContent = "Sound could not be enabled. Check Chrome's sound settings and try again.";
+                    if (context && context.state !== "closed") {
+                        await context.close();
+                    }
+                } finally {
+                    button.disabled = false;
+                }
+            }
+
+            $("next").addEventListener("click", nextQuestion);
+            $("replay").addEventListener("click", startGame);
+            $("startGame").addEventListener("click", startActivity);
+        }
+    </script>
+    </body>
+</html>

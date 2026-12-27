@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buds — Home</title>
+    <link rel="icon" href="../../../assets/images/logo-5a32f387.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --blue: #3986ed;
+            --blue-light: #edf5ff;
+            --navy: #192f50;
+            --muted: #8290a5;
+            --border: #e9eef5;
+            --background: #f8faff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--navy);
+            background: var(--background);
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .app {
+            max-width: 1250px;
+            margin: auto;
+            padding: 0 32px;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            background: var(--blue);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-link {
+            color: #697991;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            background: #dcecff;
+            color: var(--blue);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+        }
+
+        /* WELCOME */
+
+        .welcome {
+            margin-top: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            min-height: 300px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+        }
+
+        .welcome-content {
+            padding: 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-label {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: .7px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .welcome h1 span {
+            color: var(--blue);
+        }
+
+        .welcome p {
+            color: var(--muted);
+            margin-top: 12px;
+            line-height: 1.7;
+            max-width: 400px;
+        }
+
+        .welcome-art {
+            background: #edf5ff;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            min-height: 300px;
+            overflow: hidden;
+        }
+
+        .scene {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .scene-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: #d9eaff;
+            border-radius: 50%;
+            top: 18px;
+        }
+
+        .bench {
+            position: absolute;
+            bottom: 25px;
+            width: 78%;
+            height: 75px;
+            border-radius: 18px 18px 12px 12px;
+            background: #b9d7f9;
+            border-bottom: 9px solid #8db9ee;
+        }
+
+        .bench::before {
+            content: "";
+            position: absolute;
+            top: -13px;
+            left: -8px;
+            right: -8px;
+            height: 20px;
+            border-radius: 12px;
+            background: #d0e5ff;
+        }
+
+        .bench::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 28px;
+            background: #8db9ee;
+            left: 20px;
+            bottom: -34px;
+            box-shadow: 240px 0 #8db9ee;
+        }
+
+        .mascots {
+            z-index: 2;
+            position: relative;
+            width: 90%;
+            max-width: 380px;
+            height: 270px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .mascots img {
+            width: 100%;
+            max-height: 275px;
+            object-fit: contain;
+            object-position: bottom;
+        }
+
+        /* ACTIVITIES */
+
+        .activities-section {
+            padding: 43px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .section-header p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .view-all {
+            text-decoration: none;
+            color: var(--blue);
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+            margin-bottom: 23px;
+        }
+
+        .filter {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 17px;
+            color: #748299;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .filter:hover {
+            border-color: var(--blue);
+        }
+
+        .filter.active {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .activity {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 22px;
+            transition: .2s;
+            cursor: pointer;
+        }
+
+        .activity:hover {
+            border-color: #a9ccfa;
+            transform: translateY(-3px);
+        }
+
+        .activity-icon {
+            height: 53px;
+            width: 53px;
+            display: grid;
+            place-items: center;
+            background: var(--blue-light);
+            border-radius: 14px;
+            font-size: 24px;
+            color: var(--blue);
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .activity h3 {
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .activity p {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 6px;
+            line-height: 1.6;
+        }
+
+        .activity-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 19px;
+        }
+
+        .subject-tag {
+            background: #f1f5fa;
+            color: #65768c;
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-weight: 900;
+        }
+
+        .play-btn {
+            background: var(--blue);
+            color: white;
+            border: 0;
+            padding: 8px 15px;
+            border-radius: 9px;
+            font-weight: 900;
+            font-size: 12px;
+        }
+
+        /* BOTTOM */
+
+        .bottom {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            .app {
+                padding: 0 17px;
+            }
+
+            .nav-link {
+                display: none;
+            }
+
+            .welcome {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-content {
+                padding: 30px 25px 10px;
+            }
+
+            .welcome h1 {
+                font-size: 32px;
+            }
+
+            .welcome-art {
+                min-height: 240px;
+            }
+
+            .mascots {
+                height: 230px;
+            }
+
+            .activity-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .activity {
+                padding: 16px;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .activity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 22px;
+            }
+
+            .bottom {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <nav>
+            <div class="brand">
+                <div class="brand-mark">
+                    <img src="../../../assets/images/logo-5a32f387.png" width="24" height="24" alt="">
+                </div>
+                Study Buds
+            </div>
+
+            <div class="nav-right">
+                <a class="nav-link" href="#activities">Activities</a>
+                <a class="nav-link" href="#subjects">Subjects</a>
+                <div class="avatar">S</div>
+            </div>
+        </nav>
+
+        <main>
+
+            <section class="welcome">
+                <div class="welcome-content">
+                    <div class="welcome-label">YOUR LEARNING SPACE</div>
+                    <h1>Hey, <span>there!</span><br>Ready to learn?</h1>
+                    <p>Your Study Buds are waiting! Pick an activity and let's make today a great learning day.</p>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="scene">
+                        <div class="scene-glow"></div>
+                        <div class="bench"></div>
+
+                        <div class="mascots">
+                            <img src="buddies-07a64b19.png" alt="Your Study Buds companions">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="activities-section" id="activities">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Pick an activity</h2>
+                        <p>What would you like to practice today?</p>
+                    </div>
+                    <a href="#activities" class="view-all">All activities →</a>
+                </div>
+
+                <div class="filters">
+                    <button class="filter active" data-filter="All">All</button>
+                    <button class="filter" data-filter="Math">Math</button>
+                    <button class="filter" data-filter="English">English</button>
+                    <button class="filter" data-filter="Science">Science</button>
+                    <button class="filter" data-filter="Other">Other</button>
+                </div>
+
+                <div class="activity-grid" id="activityGrid">
+
+                    <article class="activity" data-subject="Math" data-name="Math Quest" data-icon="+">
+                        <div class="activity-icon">+</div>
+                        <h3>Math Quest</h3>
+                        <p>Solve puzzles, answer questions, and conquer number challenges.</p>
+                        <div class="activity-bottom">
+                            <span class="subject-tag">MATHEMATICS</span>
+                            <button class="play-btn">Play →</button>
+                        </div>
+                    </article>
+
+                    <article class="activity" data-subject="English" data-name="Word Explorer" data-icon="A">
+                        <div class="activity-icon">A</div>
+                        <h3>Word Explorer</h3>
+                        <p>Discover new words and build your vocabulary.</p>
+                        <div class="activity-bottom">
+                            <span class="subject-tag">ENGLISH</span>
+                            <button class="play-btn">Play →</button>
+                        </div>
+                    </article>
+
+                    <article class="activity" data-subject="Science" data-name="Science Lab" data-icon="S">
+                        <div class="activity-icon">S</div>
+                        <h3>Science Lab</h3>
+                        <p>Explore science and discover how things work.</p>
+                        <div class="activity-bottom">
+                            <span class="subject-tag">SCIENCE</span>
+                            <button class="play-btn">Play →</button>
+                        </div>
+                    </article>
+
+                    <article class="activity" data-subject="Math" data-name="Number Rush" data-icon="123">
+                        <div class="activity-icon">123</div>
+                        <h3>Number Rush</h3>
+                        <p>Test your calculation skills in a fun challenge.</p>
+                        <div class="activity-bottom">
+                            <span class="subject-tag">MATHEMATICS</span>
+                            <button class="play-btn">Play →</button>
+                        </div>
+                    </article>
+
+                    <article class="activity" data-subject="English" data-name="Spelling Sprint" data-icon="Aa">
+                        <div class="activity-icon">Aa</div>
+                        <h3>Spelling Sprint</h3>
+                        <p>Practice spelling and see how many words you know.</p>
+                        <div class="activity-bottom">
+                            <span class="subject-tag">ENGLISH</span>
+                            <button class="play-btn">Play →</button>
+                        </div>
+                    </article>
+
+                    <article class="activity" data-subject="Other" data-name="Brain Break" data-icon="B">
+                        <div class="activity-icon">B</div>
+                        <h3>Brain Break</h3>
+                        <p>Give your brain a workout with interesting puzzles.</p>
+                        <div class="activity-bottom">
+                            <span class="subject-tag">PUZZLES</span>
+                            <button class="play-btn">Play →</button>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bottom">
+            <span>Study Buds</span>
+            <span>Learn something new every day.</span>
+        </footer>
+
+    </div>
+
+    <script>
+        const filters = document.querySelectorAll('.filter');
+        const activities = document.querySelectorAll('.activity');
+
+        filters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                filters.forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+
+                const category = filter.dataset.filter;
+
+                activities.forEach(activity => {
+                    activity.style.display =
+                        category === 'All' || activity.dataset.subject === category
+                            ? ''
+                            : 'none';
+                });
+            });
+        });
+
+        activities.forEach(activity => {
+            activity.addEventListener('click', () => {
+                const slug = activity.dataset.name
+                    .toLowerCase()
+                    .replaceAll(' ', '-');
+                window.location.href = `activity.html?game=${slug}`;
+            });
+        });
+    </script>
+
+</body>
+
+</html>
